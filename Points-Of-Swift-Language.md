@@ -14,5 +14,3 @@
 delay(2) {
    self.checkPassword()
 }</code></pre>
-
-![](/Users/gaozhenwei/Downloads/ExampleB.png)
