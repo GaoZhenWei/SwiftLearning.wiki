@@ -105,3 +105,51 @@ class DemoProgrammaticTableViewCell: UITableViewCell {
 }
 ```
 ![](https://camo.githubusercontent.com/8e4afe5ea94b0ef00d9908a1f264f206a9228f26/687474703a2f2f692e696d6775722e636f6d2f30525432716d6e2e676966)
+
+#### 1.5 `UIRefreshControl`--下拉刷新控件的使用
+##### 1.5.1 在`UITableViewController`中使用
+UIKit中提供了这个标准的下拉刷新控件，但是这个控件是被设计用于`UITableViewController`及其子类中，其使用方式如下：
+```Swift
+class TableViewController: UITableViewController {
+    var stories: [Story] = []
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        fetchStories()
+        refreshControl = UIRefreshControl()
+        refreshControl?.addTarget(self, action: "fetchStories", forControlEvents: UIControlEvents.ValueChanged)
+    }
+
+    func fetchStories() {
+        Story.fetchStories({ (stories: [Story]) -> Void in
+            dispatch_async(dispatch_get_main_queue(), {
+                self.stories = stories
+                self.tableView.reloadData()
+                self.refreshControl?.endRefreshing()
+            })
+        }, error: nil)
+    }
+    ...
+}
+```
+##### 1.5.2 在__非__`UITableViewController`中使用
+虽然此控件被设计用于`UITableViewController`中，但是我们可以稍微做一些“手脚”，就能够使用到其他的视图控制器中：
+```Swift
+class ViewController: UIViewController, UITableViewDataSource {
+    @IBOutlet weak var tableView: UITableView!
+    var refreshControl: UIRefreshControl!
+    var stories: [Story] = []
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        tableView.dataSource = self
+
+        refreshControl = UIRefreshControl()
+        refreshControl.addTarget(self, action: "fetchStories", forControlEvents: UIControlEvents.ValueChanged)
+
+        let dummyTableVC = UITableViewController()
+        dummyTableVC.tableView = tableView
+        dummyTableVC.refreshControl = refreshControl
+    }
+}
+```
