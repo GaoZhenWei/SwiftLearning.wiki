@@ -12,4 +12,10 @@ let kSsqTrendGridWidth = 24.5
 ```Objective-C
 #define kSsqHeaderLineColor [UIColor colorWithRed:0.84 green:0.80 blue:0.78 alpha:1.0]
 ```
-* Swift中使用`let`定义的常量，__无法在OC中使用__，只能在OC文件中重新定义
+对于这种情况，解决方案是：在Swift中定义成一个`func`来代替：
+```Swift
+func kSsqHeaderLineColor() -> UIColor {
+    return UIColor(red: 0.84, green: 0.80, blue: 0.78, alpha: 1.0)
+}
+```
+* Swift中使用`let`定义的常量，__无法在OC中使用__。解决方案是：只能在OC文件中重新定义成宏
