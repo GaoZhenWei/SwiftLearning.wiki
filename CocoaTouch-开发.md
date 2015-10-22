@@ -70,3 +70,38 @@ override func viewDidLoad() {
         tableView.registerClass(DemoProgrammaticTableViewCell.self, forCellReuseIdentifier: "MyProgrammaticCell")
     }
 ```
+
+#### 1.4 自定义的`UITableViewCell`的子类响应`selected`的方式
+* 首先，最基本的可以设置cell的`selectionStyle`
+* 通过`UITableView`的`allowsSelection`来控制是否能被选中
+* 通过设置Cell的`selectedBackgroundView`属性来改变Cell被选中时的背景
+* 在自定义的Cell类中，重写`setSelected`方法来执行Cell被选中时的一些操作
+```Swift
+import UIKit
+
+class DemoProgrammaticTableViewCell: UITableViewCell {
+
+    override init(style: UITableViewCellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        initViews()
+
+    }
+
+    required init(coder aDecoder: NSCoder) {
+        super.init(coder: aDecoder)
+        initViews()
+    }
+
+    func initViews() {
+        selectedBackgroundView=UIView(frame: frame)
+        selectedBackgroundView.backgroundColor = UIColor(red: 0.5, green: 0.7, blue: 0.9, alpha: 0.8)
+    }
+
+    override func setSelected(selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+        let fontSize: CGFloat = selected ? 34.0 : 17.0
+        self.textLabel?.font = self.textLabel?.font.fontWithSize(fontSize)
+    }
+}
+```
+![](https://camo.githubusercontent.com/8e4afe5ea94b0ef00d9908a1f264f206a9228f26/687474703a2f2f692e696d6775722e636f6d2f30525432716d6e2e676966)
