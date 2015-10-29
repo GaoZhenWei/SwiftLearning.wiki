@@ -15,18 +15,7 @@ delay(2) {
 }</code></pre>
 
 
-### 2. iOS9的 App Transport Security（ATS）
-#### 2.1 info.plist中对ATS的设置
-![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ATSInfoplist.png?raw=true)
-#### 2.2 ATS for all, with some exceptions 
-![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ExampleB.png?raw=true)
-#### 2.3 ATS disabled, with some exceptions
-![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ExampleC.png?raw=true)
-#### 2.4 ATS entirely disabled
-![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ExampleE.png?raw=true)
-
-
-### 3. Swift中使用`?`与`!`的区别
+### 2. Swift中使用`?`与`!`的区别
 * 两者都用于定义一个Optinal类型的变量，即可以设置变量的值为nil
 * 使用这两者定义之后，Swift编译器不再强制必须在初始化方法中赋初值了
 * 使用`!`定义的变量，在使用时Swift编译器会自动对其拆包得到实际值，无须我们手动去拆包
