@@ -15,3 +15,14 @@ iOS中可以通过`canOpenURL:`方法来判断用户手机是否安装了某个a
 ```
 另外，iOS9没有对`openURL:`方法中使用到的URL Scheme要求，也就是你可以直接打开某个URL Scheme对应的app，而不必将其加入到白名单中。iOS9对`openURL:`方法唯一的改变是多了一个跳转提示，弹出一个提示框，让用户选择是否打开：
 ![](https://camo.githubusercontent.com/8e96a2b0a4ce66dbf8a29a17bd0c6eac09fe6720/687474703a2f2f6935372e74696e797069632e636f6d2f387a6a6833352e6a7067)
+
+
+### 2. iOS9的 App Transport Security（ATS）
+#### 2.1 info.plist中对ATS的设置
+![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ATSInfoplist.png?raw=true)
+#### 2.2 ATS for all, with some exceptions 
+![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ExampleB.png?raw=true)
+#### 2.3 ATS disabled, with some exceptions
+![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ExampleC.png?raw=true)
+#### 2.4 ATS entirely disabled
+![](https://github.com/GaoZhenWei/SwiftLearning/blob/master/images/ExampleE.png?raw=true)
